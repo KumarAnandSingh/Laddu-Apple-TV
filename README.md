@@ -10,6 +10,64 @@ An offline launcher for people who want a quieter Android TV home screen. Browse
 
 [**Watch the 56-second tour**](https://kumaranandsingh.github.io/Laddu-Apple-TV/) · [**Watch the 28-second vertical reel**](https://kumaranandsingh.github.io/Laddu-Apple-TV/?film=reel)
 
+[Full feature list](#full-feature-list) · [Install without an agent](#one-command-in-a-terminal) · [Recovery](docs/INSTALL.md#troubleshooting-and-recovery)
+
+## Install with Claude Code or Codex
+
+**One prompt after TV authorization.** Use a local agent on the computer connected to your TV. You need Git, [Android Platform Tools and one authorized TV](docs/INSTALL.md#connect-your-tv) running Android TV or Google TV 8.0+ with Leanback. Pause playback first. Review any tool approvals and accept TV prompts yourself. A cloud workspace cannot normally reach your TV.
+
+Paste this into either agent, even if you have not downloaded the project.
+
+```text
+Install Laddu Apple TV v1.0.0 on my one authorized Android TV and open it.
+Clone https://github.com/KumarAnandSingh/Laddu-Apple-TV.git into a fresh folder.
+Review and follow .agents/skills/install-laddu/SKILL.md in that checkout.
+Stop if the target is unclear or verification fails. Keep my existing Home,
+apps, settings, wallpaper and remote mappings intact. Report the result.
+```
+
+**Already in a full clone?** Open the repository root in a local session. Run [`/install-laddu`](.claude/skills/install-laddu/SKILL.md) in Claude Code or [`$install-laddu`](.agents/skills/install-laddu/SKILL.md) in a skills-enabled Codex client. If discovery is unavailable, ask the agent to follow the linked file for installation. The agent uses the same release installer as the terminal instructions.
+
+## One command in a terminal
+
+With the prerequisites above, run from a directory without an existing Laddu-Apple-TV folder. These commands download a checkout and run its installer. Review [Bash](install.sh) or [PowerShell](install.ps1) first. The sparse checkout includes only root files. Use a regular clone for the agent shortcuts.
+
+**macOS or Linux** with Bash, curl and shasum or sha256sum
+
+```bash
+git clone --depth 1 --sparse https://github.com/KumarAnandSingh/Laddu-Apple-TV.git && bash ./Laddu-Apple-TV/install.sh
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone --depth 1 --sparse https://github.com/KumarAnandSingh/Laddu-Apple-TV.git
+if ($LASTEXITCODE -eq 0) { .\Laddu-Apple-TV\install.ps1 }
+```
+
+The installer checks Android and Leanback support, downloads the release APK, verifies its SHA-256 against the release and a pinned value, then installs or updates only `org.laddu.appletv` and opens it. With `apksigner` available it also checks the signing certificate. If blocked, use the [manual APK route](docs/INSTALL.md#manual-installation). Keep your usual Home enabled. Restore prior debugging settings afterward.
+
+**Verification boundary** — the Bash download and verification path was exercised with the real APK and simulated ADB responses. Agent execution, Windows installation and physical operation of the public release remain unverified.
+
+## Full feature list
+
+| Public v1.0.0 | What you get |
+| --- | --- |
+| App discovery | Finds visible TV and standard launcher apps, prefers TV entries, removes duplicate packages and sorts by localized name. Refreshes when the launcher resumes. |
+| Dock | One horizontal row with installed icons, app labels and a larger selected title. The label remains if an icon fails to load. |
+| Remote controls | Left and Right move focus. OK opens the selected app. Navigation stops at the row ends. An unavailable app triggers a message and a refresh. |
+| Focus | The tile grows 16% with a spring-like bounce and a white outline. The row scrolls to keep it visible. The selection is retained during refresh if available, without saving it across restarts. |
+| Screen layout | Recalculates spacing and scale when the view changes size. The layout allows 2–9 visible slots and leaves space at the edges. |
+| Time | Clock follows the system’s 12/24-hour preference. Date shows weekday, month and day. |
+| Local gallery | Eight bundled paintings fill the screen with center cropping. The starting image depends on the current minute. Rotation follows a fixed sequence and can repeat on restart. |
+| Transitions | Images load off the UI thread. The previous painting stays visible during loading and a 950 ms crossfade. Rotation runs about once a minute while active and pauses when the app leaves the foreground. |
+| Idle display | After 20 seconds the clock and dock fade out. Rotation pauses for 65 seconds, then the minute timer restarts. Android controls sleep and the system screensaver. |
+| Wake | The first D-pad, Enter, Back, gamepad button or touch wakes the controls without activating the selected app. |
+| Privacy | No account, ads, analytics, network permission or requested Android permissions. Icons and artwork are loaded locally. |
+| Home and recovery | Opens as a regular app and can appear as a Home choice where supported. No automatic default switch, button remapping, boot service or system wallpaper change. [Restore the previous Home](docs/INSTALL.md#troubleshooting-and-recovery). |
+
+**Separate from the APK** — the [55-image download](#original-edition-and-optional-wallpapers) is for external viewing. The original edition’s app grid, custom entertainment banners, quotes, birthday celebrations, scheduled devotional and festival art, New Year countdown, fireworks and personalized audio are outside v1.0.0. There is no photo import, weekly repeat prevention or live wallpaper service in this build.
+
 ## Inside the public app
 
 These are the eight paintings bundled in v1.0.0. Select any image to see it at full size. The videos and TV screenshots show the original edition.
@@ -34,13 +92,6 @@ These are the eight paintings bundled in v1.0.0. Select any image to see it at f
 3. **Try the dock.** Move left or right and press OK. To leave, press Home and select your usual launcher if prompted. Laddu Apple TV never selects itself as the default.
 
 No computer or scripts blocked? Transfer the signed APK to your TV, verify it and open it with a trusted file manager. You may need to approve that install source manually. [Full installation, authorization and recovery guide](docs/INSTALL.md).
-
-## What changes on screen
-
-| While browsing | When the remote rests |
-| --- | --- |
-| Clock, date and a scrolling app dock. The focused tile grows 16% and gets a bright outline. | After 20 seconds the controls fade. The first D-pad press brings them back without opening an app. |
-| Eight locally bundled art interpretations crossfade about once a minute during active browsing. | The current painting holds for 65 seconds before the rotation timer resumes. The existing system screensaver or sleep timer can take over on its own schedule. |
 
 Art lives inside the app. It does not replace the system wallpaper. There is no boot service, remote remapper or accessibility service. Apps launched from the dock still follow their own network, advertising and privacy policies.
 
