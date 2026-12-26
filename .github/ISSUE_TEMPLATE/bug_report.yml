@@ -1,0 +1,35 @@
+name: Report a launcher or setup problem
+description: Help reproduce an installation, navigation, gallery or recovery issue.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Leave out names, serial numbers, network addresses, pairing codes, private photos and full logs. [Report security or privacy vulnerabilities privately](https://github.com/KumarAnandSingh/Laddu-Apple-TV/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit
+      description: Include the installation method, such as setup ZIP on Windows or manual APK.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Test environment
+      description: Give the TV model family, Android version and resolution if known. For setup problems, include your computer OS.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the starting screen, button sequence and any idle time. Use generic app names.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+      description: Include any short, redacted error message and whether you could return to your usual Home.
+    validations:
+      required: true

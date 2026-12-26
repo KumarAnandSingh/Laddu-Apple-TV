@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/KumarAnandSingh/Laddu-Apple-TV/security/advisories/new
+    about: Use a private advisory for security flaws or potential data exposure.
+  - name: Installation and recovery guide
+    url: https://github.com/KumarAnandSingh/Laddu-Apple-TV/blob/main/docs/INSTALL.md
+    about: Check setup requirements and learn how to restore your usual Home.

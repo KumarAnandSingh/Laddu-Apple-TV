@@ -6,21 +6,30 @@ Use an Android TV or Google TV device that advertises Leanback and runs Android 
 
 1. On a trusted computer install [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools). Put the platform-tools directory on PATH. The installers use your existing `adb`. They never download or enable debugging tools.
 2. Confirm that you can open system Settings independently and note the current Home app. Leave the original launcher enabled. If you prefer to avoid developer options, skip to manual installation.
-3. Connect the intended TV using a supported debugging method. You must enable debugging and approve the computer on the TV yourself. For wireless debugging use a trusted network, follow the TV's pairing screen and [Google's ADB guide](https://developer.android.com/tools/adb), and use the separate connection port after pairing. Never publish pairing codes or expose ADB to the internet. If your manufacturer blocks debugging, use the manual option where allowed.
+3. [Connect your TV](#connect-your-tv). You must enable debugging and approve the computer on the TV yourself. For wireless debugging use a trusted network, follow the TV's pairing screen and [Google's ADB guide](https://developer.android.com/tools/adb), and use the separate connection port after pairing. Never publish pairing codes or expose ADB to the internet. If your manufacturer blocks debugging, use the manual option where allowed.
 4. Run `adb devices`. Check that the only row marked `device` is the intended TV. Disconnect other targets. Stop any playback before starting the installer.
-5. From the project's GitHub Releases page download **Laddu-Apple-TV-Setup.zip** for v1.0.0. Compare its SHA-256 against the separately published SHA256SUMS before running scripts. On macOS use `shasum -a 256 Laddu-Apple-TV-Setup.zip`, on Linux use `sha256sum Laddu-Apple-TV-Setup.zip`, and in PowerShell use `Get-FileHash Laddu-Apple-TV-Setup.zip -Algorithm SHA256`.
+5. From the [v1.0.0 release](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/tag/v1.0.0) download **Laddu-Apple-TV-Setup.zip** for v1.0.0. Compare its SHA-256 against the separately published SHA256SUMS before running scripts. On macOS use `shasum -a 256 Laddu-Apple-TV-Setup.zip`, on Linux use `sha256sum Laddu-Apple-TV-Setup.zip`, and in PowerShell use `Get-FileHash Laddu-Apple-TV-Setup.zip -Algorithm SHA256`.
 6. Extract the **entire** folder. Double-click **Install.command** on macOS or **Install.cmd** on Windows. On Linux run `bash ./install.sh` in the extracted folder. Approve any installation prompts on the TV. If local software policies block scripts, use manual installation instead of weakening those policies.
 7. Look for the clock and dock. Press Left or Right to focus an app and OK to open it. Leave Laddu Apple TV untouched for 20 seconds to see the gallery without controls. The first D-pad press restores the dock. Your TV controls system screensaver and sleep timing.
 8. Disconnect the debugging session and return debugging permissions to their previous state. On a shared computer revoke its authorization if appropriate.
 
 The click installs or updates only `org.laddu.appletv` using `adb install -r` and opens its standard launcher activity. It does not change defaults, hide packages, remap buttons, or configure the screensaver. Some TVs ask which Home to use. Choose your usual Home or **Just once** while testing.
 
+## Connect your TV
+
+1. Extract Platform Tools and run `adb version` in a terminal. If the command is missing, add the extracted platform-tools folder to PATH and reopen the terminal. Run setup from that terminal if your desktop cannot find ADB.
+2. On many TVs, open **Settings → System or Device Preferences → About** and press OK seven times on **Android TV OS build** or **Build** to reveal Developer options. Menu names vary. Use [manual installation](#manual-installation) if you prefer to leave developer settings alone.
+3. If **Wireless debugging** is available, put both devices on the same trusted network. Enable it and choose **Pair device with pairing code**. Replace `TV_IP` and `PAIR_PORT` in `adb pair TV_IP:PAIR_PORT` with the address and port on that dialog. Enter the code when prompted.
+4. Run `adb devices`. If the TV has not connected automatically, return to the main Wireless debugging screen. Use its **IP address and port** in `adb connect TV_IP:CONNECT_PORT`. The connection port can differ from the pairing port.
+5. If wireless pairing is absent, use a manufacturer-supported ADB connection or [install the APK manually](#manual-installation). A USB storage port alone does not indicate support for USB debugging.
+6. Continue at [setup step 4](#one-click-setup-after-authorization) only when the intended TV is the sole entry marked `device`. After setup use `adb disconnect TV_IP:CONNECT_PORT` for a wireless connection and restore previous debugging settings.
+
 ## Command-line and source checkout
 
-With a single authorized TV run `bash ./install.sh` or `.\\install.ps1` from the project root. To target one of several devices, pass the exact serial from `adb devices` as the first argument on Bash or via `-Serial` on PowerShell.
+With a single authorized TV run `bash ./install.sh` or `.\install.ps1` from the project root. To target one of several devices, pass the exact serial from `adb devices` as the first argument on Bash or via `-Serial` on PowerShell.
 
 - A sibling APK and SHA256SUMS take precedence and allow offline installation. An incomplete pair fails closed.
-- In a Git clone the installer uses the GitHub origin and fetches the matching v1.0.0 assets over HTTPS. Bash needs curl and sha256sum or shasum. A source ZIP has no origin. Supply the official GitHub owner and project as `bash ./install.sh "" OWNER/REPO` or `.\\install.ps1 -Repo OWNER/REPO`.
+- In a Git clone the installer uses the GitHub origin and fetches the matching v1.0.0 assets over HTTPS. Bash needs curl and sha256sum or shasum. A source ZIP has no origin. Supply the official GitHub owner and project as `bash ./install.sh "" KumarAnandSingh/Laddu-Apple-TV` or `.\install.ps1 -Repo KumarAnandSingh/Laddu-Apple-TV`.
 - Both scripts compare the APK against SHA256SUMS and a pinned digest. If [apksigner](https://developer.android.com/tools/apksigner) is on PATH, they also verify its signature and compare the signer. Use a trusted copy of the scripts. A compromised archive can replace its own checks.
 
 ## Manual installation

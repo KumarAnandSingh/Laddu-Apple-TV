@@ -1,0 +1,26 @@
+name: Suggest a feature
+description: Propose an improvement to the offline Android TV experience.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggestions are public. Use fictional examples and omit personal information and private images.
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe where the current launcher or installation process gets in your way.
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What should change?
+      description: Walk through the proposed behavior. For TV controls, describe how someone would use a D-pad and return to Home.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Compatibility and tradeoffs
+      description: Consider offline use, low-memory TVs, accessibility and existing settings.
