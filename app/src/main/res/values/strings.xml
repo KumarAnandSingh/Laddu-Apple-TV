@@ -1,0 +1,4 @@
+<resources>
+    <string name="no_apps">No launchable apps found</string>
+    <string name="launch_failed">This app could not open</string>
+</resources>
