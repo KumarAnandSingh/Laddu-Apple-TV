@@ -1,4 +1,33 @@
 <resources>
     <string name="no_apps">No launchable apps found</string>
     <string name="launch_failed">This app could not open</string>
+    <string name="personalize">↑  Personalize     ·     ↓  Guest mode</string>
+    <string name="guest">Guest mode     ·     ↑  Return to your space</string>
+    <string name="settings_title">Make this TV yours</string>
+    <string name="album">Gallery  ·  %1$s</string>
+    <string name="room">Home greeting</string>
+    <string name="birthday">Add a birthday</string>
+    <string name="celebrate">Birthday and New Year  ·  %1$s</string>
+    <string name="import_photos">Add a photo  ·  %1$d of 24</string>
+    <string name="remove_photos">Remove all photo copies</string>
+    <string name="clear_birthday">View or remove birthdays · MM-DD</string>
+    <string name="no_birthdays">No birthdays saved yet</string>
+    <string name="forget">Remove this birthday reminder?</string>
+    <string name="done">Return to Home</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="photo_warning">Anyone using this TV can see selected photos. Laddu TV keeps a resized copy on this device. After import, select Photos in Gallery to display it.</string>
+    <string name="erase_warning">Remove every copy from Laddu TV? Your original files will stay in place.</string>
+    <string name="import_error">Could not save this image. Try a smaller JPEG or check the 24-photo limit.</string>
+    <string name="import_ok">Saved locally. Select Photos in Gallery to show it.</string>
+    <string name="no_picker">This TV has no compatible file picker.</string>
+    <string name="working">Saving photo…</string>
+    <string name="busy">Please wait for the photo to finish saving.</string>
+    <string name="erase_error">Some copies could not be removed.</string>
+    <string name="birthday_name">Name for the birthday greeting</string>
+    <string name="pick_date">Annual birthday · only month and day are saved</string>
+    <string name="saved">Saved on this TV</string>
+    <string name="guest_exit">Show your gallery, messages and celebrations again?</string>
+    <string name="guest_help">Guest mode hides photos and greetings. It does not lock the TV.</string>
+    <string name="auto_hint">Auto mixes art and places with devotional mornings and evenings and selected festivals.</string>
 </resources>

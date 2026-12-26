@@ -32,7 +32,7 @@ if ((Invoke-Bridge -s $Serial shell pm list features) -cnotcontains 'feature:and
 }
 $folder = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName()))
 try {
-    $base = "https://github.com/$Repo/releases/download/v1.0.0"
+    $base = "https://github.com/$Repo/releases/download/v1.1.0-beta1"
     $apk = Join-Path $folder.FullName 'Laddu-Apple-TV.apk'
     $checks = Join-Path $folder.FullName 'SHA256SUMS'
     if ($offline) {
@@ -45,7 +45,7 @@ try {
     $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $apk).Hash
     $entries = @(Get-Content -LiteralPath $checks | Where-Object { $_ -match '^[a-f0-9]{64}\s+Laddu-Apple-TV\.apk$' })
     if ($entries.Count -ne 1 -or $entries[0].Substring(0,64) -ne $actual) { throw 'SHA256SUMS mismatch.' }
-    if ($actual -ne '63da87457381de1f24bde81e97cf6c9f2e4a55a6ebef97bcaaa12974620bf094') { throw 'Unexpected release APK.' }
+    if ($actual -ne '8c2f3182a6d8fc0d3b31e1802fe771ec2bd977cc88b558c88d8dbbff5ddca163') { throw 'Unexpected release APK.' }
     $signer = '3ca2db456d1a165475623022f1a7bb194a751a83c3a5565f2d738b5625e3df1d'
     if (Get-Command apksigner -ErrorAction SilentlyContinue) {
         $certs = @(apksigner verify --print-certs $apk | ForEach-Object {
@@ -53,7 +53,7 @@ try {
         })
         if ($LASTEXITCODE -or $certs.Count -ne 1 -or $certs[0] -ne $signer) { throw 'Invalid APK signature.' }
     }
-    Write-Host "Installing Laddu Apple TV on $Serial"
+    Write-Host "Installing Laddu TV on $Serial"
     $result = @(Invoke-Bridge -s $Serial install -r $apk)
     if ($result -cnotcontains 'Success') { throw "Install failed. $result" }
     Invoke-Bridge -s $Serial shell am start -W -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -n org.laddu.appletv/.MainActivity

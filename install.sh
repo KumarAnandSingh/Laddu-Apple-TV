@@ -35,7 +35,7 @@ grep -Fxq 'feature:android.software.leanback' <<<"$features" || die "Device does
 
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/Laddu-Apple-TV.apk" "$tmp/SHA256SUMS"; rmdir "$tmp"' EXIT
-base="https://github.com/$repo/releases/download/v1.0.0"
+base="https://github.com/$repo/releases/download/v1.1.0-beta1"
 apk="$tmp/Laddu-Apple-TV.apk"
 for file in SHA256SUMS Laddu-Apple-TV.apk; do
   if [[ "$offline" == true ]]; then
@@ -48,13 +48,13 @@ expected=$(awk '$2=="Laddu-Apple-TV.apk"{print tolower($1)}' "$tmp/SHA256SUMS")
 if command -v sha256sum >/dev/null; then hash=$(sha256sum < "$apk"); else hash=$(shasum -a 256 < "$apk"); fi
 actual=${hash%% *}
 [[ "$actual" == "$expected" ]] || die "SHA256SUMS mismatch."
-[[ "$actual" == "63da87457381de1f24bde81e97cf6c9f2e4a55a6ebef97bcaaa12974620bf094" ]] || die "Unexpected release APK."
+[[ "$actual" == "8c2f3182a6d8fc0d3b31e1802fe771ec2bd977cc88b558c88d8dbbff5ddca163" ]] || die "Unexpected release APK."
 signer=3ca2db456d1a165475623022f1a7bb194a751a83c3a5565f2d738b5625e3df1d
 if command -v apksigner >/dev/null; then
   cert=$(apksigner verify --print-certs "$apk" | awk '/^Signer #[0-9]+ certificate SHA-256 digest:/{print tolower($NF)}')
   [[ "$cert" == "$signer" ]] || die "Unexpected signing certificate."
 fi
-echo "Installing Laddu Apple TV on $serial"
+echo "Installing Laddu TV on $serial"
 result=$(tv install -r "$apk" | tr -d '\r')
 grep -Fxq Success <<<"$result" || die "$result"
 tv shell am start -W -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -n org.laddu.appletv/.MainActivity

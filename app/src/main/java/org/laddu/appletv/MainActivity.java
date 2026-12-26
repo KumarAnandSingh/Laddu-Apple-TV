@@ -16,6 +16,11 @@ import android.widget.TextView;
 
 public final class MainActivity extends Activity {
     private Gallery gallery;
+    private Moments moments;
+    private TextView greeting, hint;
+    private long revision;
+    private boolean guest;
+    private android.content.SharedPreferences settings;
     private FrameLayout chrome;
     private AppDock dock;
     private boolean resumed, idle;
@@ -37,6 +42,8 @@ public final class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         FrameLayout scene = new FrameLayout(this);
+        settings=getSharedPreferences("gallery",MODE_PRIVATE);
+        moments=new Moments(this);
         gallery = new Gallery(this);
         scene.addView(gallery,-1,-1);
         scene.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob) -> {
@@ -71,12 +78,54 @@ public final class MainActivity extends Activity {
             bounds.leftMargin = d.left;
             bounds.topMargin = d.top;
             chrome.addView(dock,bounds);
+            greeting=new TextView(this);
+            place(greeting,w,Math.round(h*.31f),38*d.unit);
+            hint=new TextView(this);
+            place(hint,w,Math.round(h*.93f),26*d.unit);
+            hint.setTextColor(0xffffda89);
+            hint.setOnClickListener(view->personalize());
+            moments.bringToFront();
+            applyPreferences();
             if (resumed) {
                 dock.refresh();
                 resetIdle();
             }
         });
+        scene.addView(moments,-1,-1);
         setContentView(scene);
+    }
+
+    private void applyPreferences() {
+        guest=settings.getBoolean("guest",false);
+        android.content.SharedPreferences home=getSharedPreferences("laddu",MODE_PRIVATE);
+        String note=guest?"":home.getString("greeting","");
+        boolean personal=!guest && ("Photos".equals(settings.getString("album","Auto"))
+                || !note.isEmpty() || !home.getStringSet("birthdays",java.util.Collections.emptySet()).isEmpty());
+        int secure=android.view.WindowManager.LayoutParams.FLAG_SECURE;
+        if(personal) getWindow().addFlags(secure);
+        else getWindow().clearFlags(secure);
+        if(greeting!=null) {
+            greeting.setText(note);
+            hint.setText(guest?R.string.guest:R.string.personalize);
+        }
+        if(guest || !resumed) moments.pause();
+        else moments.play();
+    }
+
+    private void setGuest(boolean value) {
+        settings.edit().putBoolean("guest",value).apply();
+        gallery.reload();
+        applyPreferences();
+    }
+
+    private void personalize() {
+        if(!guest) {
+            startActivity(new Intent(this,PersonalizeActivity.class));
+            return;
+        }
+        new android.app.AlertDialog.Builder(this).setMessage(R.string.guest_exit)
+                .setNegativeButton(android.R.string.cancel,null)
+                .setPositiveButton(android.R.string.ok,(dialog,index)->setGuest(false)).show();
     }
 
     private void place(TextView text, int width, int top, float size) {
@@ -107,6 +156,10 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         resumed = true;
+        long updated=settings.getLong("revision",0);
+        if(updated!=revision) gallery.reload();
+        revision=updated;
+        applyPreferences();
         gallery.play();
         if (dock != null) dock.refresh();
         resetIdle();
@@ -114,6 +167,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onPause() {
         resumed = false;
+        moments.pause();
         wakeKey = KeyEvent.KEYCODE_UNKNOWN;
         wakeTouch = false;
         if (chrome != null) {
@@ -140,6 +194,9 @@ public final class MainActivity extends Activity {
         int code = event.getKeyCode();
         boolean down = event.getAction()==KeyEvent.ACTION_DOWN;
         if (down && event.getRepeatCount()==0) wakeKey = KeyEvent.KEYCODE_UNKNOWN;
+        if(down && (code==KeyEvent.KEYCODE_BACK || code==KeyEvent.KEYCODE_ENTER ||
+                (code>=KeyEvent.KEYCODE_DPAD_UP && code<=KeyEvent.KEYCODE_DPAD_CENTER)
+                || KeyEvent.isGamepadButton(code)) && moments.dismiss()) wakeKey=code;
         if (down && idle && (KeyEvent.isGamepadButton(code) || code==KeyEvent.KEYCODE_ENTER ||
                 code==KeyEvent.KEYCODE_BACK || (code>=KeyEvent.KEYCODE_DPAD_UP && code<=KeyEvent.KEYCODE_DPAD_CENTER))) {
             wakeKey = code;
@@ -150,6 +207,17 @@ public final class MainActivity extends Activity {
             return true;
         }
         if (down && dock!=null) {
+            if(code==KeyEvent.KEYCODE_DPAD_UP || code==KeyEvent.KEYCODE_DPAD_DOWN) {
+                wakeKey=code;
+                if(event.getRepeatCount()==0) {
+                    if(code==KeyEvent.KEYCODE_DPAD_UP) personalize();
+                    else if(!guest) {
+                        setGuest(true);
+                        android.widget.Toast.makeText(this,R.string.guest_help,android.widget.Toast.LENGTH_LONG).show();
+                    }
+                }
+                return true;
+            }
             if (code==KeyEvent.KEYCODE_DPAD_LEFT) return dock.move(-1);
             if (code==KeyEvent.KEYCODE_DPAD_RIGHT) return dock.move(1);
         }
@@ -157,7 +225,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override public boolean dispatchTouchEvent(MotionEvent event) {
-        if (event.getActionMasked()==MotionEvent.ACTION_DOWN) wakeTouch = idle;
+        if (event.getActionMasked()==MotionEvent.ACTION_DOWN) wakeTouch = moments.dismiss() || idle;
         resetIdle();
         return wakeTouch || super.dispatchTouchEvent(event);
     }

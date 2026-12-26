@@ -1,9 +1,9 @@
 ---
 name: install-laddu
-description: Install or update the official Laddu Apple TV v1.0.0 APK on one authorized Android TV only when the user explicitly requests installation.
+description: Install or update the official Laddu TV v1.1.0-beta1 APK on one authorized Android TV only when the user explicitly requests installation.
 ---
 
-# Install Laddu Apple TV
+# Install Laddu TV
 
 Use this only on the user’s local computer for an explicit installation request. For questions, reviews or previews, explain the process without running it.
 

@@ -1,5 +1,9 @@
 # Gallery and campaign credits
 
+## Preview gallery
+
+Version 1.1.0-beta1 packages the 55 generated images in the previously released Original-55.zip. The eight paintings below are included once. Additional folders contain 16 paintings, eight destinations, twelve festival scenes and eleven devotional works. Celebration visuals are drawn locally. The beta contains no voice recordings or music.
+
 The project offers its code, generated illustrations and finished promotional media under Apache-2.0 to the extent contributors hold rights. No exclusive rights are claimed in historical works, underlying styles or machine-generated elements. Third-party app icons are resolved from installed packages on the device. The screenshots show third-party marks in context. Their owners retain their rights. The APK does not bundle these marks.
 
 The eight widescreen images were generated for this project with OpenAI ImageGen and cropped to 1152 × 648. They are creative interpretations, not scans or museum photographs. No family photos, faces from the private launcher or artist signatures were supplied as references for them.
