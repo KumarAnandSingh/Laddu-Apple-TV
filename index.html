@@ -17,6 +17,7 @@ section{position:relative;margin:2.5vh auto;width:min(100%,116svh)}
 video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#191d1b}
 .reel video{aspect-ratio:9/16}
 button{position:absolute;inset:0;margin:auto;background:#fffaf1;color:#1c221f;border:0;border-radius:50%;width:68px;height:68px;cursor:pointer;box-shadow:0 4px 30px #10131255}
+.reel button{top:46%}
 button:hover{background:#f5ce90}
 button:after{content:"";display:block;margin:auto;transform:translateX(3px);border-left:21px solid;border-top:13px solid transparent;border-bottom:13px solid transparent;width:0}
 footer{border-top:1px solid #373d39;padding:18px 0;font-size:14px}
@@ -36,8 +37,9 @@ const video=document.querySelector('video'), button=document.querySelector('butt
 document.querySelector('section').className=film;
 document.querySelector('a[href="?film='+film+'"]').setAttribute('aria-current','page');
 if(film==='reel')document.title='Laddu Apple TV · Vertical reel';
-video.poster=film+'.jpg';
-video.src=document.querySelector('#file').href=film+'.mp4';
+const revision=film==='reel'?'?v=2':'';
+video.poster=film+'.jpg'+revision;
+video.src=document.querySelector('#file').href=film+'.mp4'+revision;
 button.hidden=false;
 button.onclick=()=>{video.focus();video.play().catch(()=>button.hidden=true)};
 video.onplay=()=>button.hidden=true;
