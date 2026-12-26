@@ -19,10 +19,33 @@ The click installs or updates only `org.laddu.appletv` using `adb install -r` an
 
 1. Extract Platform Tools and run `adb version` in a terminal. If the command is missing, add the extracted platform-tools folder to PATH and reopen the terminal. Run setup from that terminal if your desktop cannot find ADB.
 2. On many TVs, open **Settings → System or Device Preferences → About** and press OK seven times on **Android TV OS build** or **Build** to reveal Developer options. Menu names vary. Use [manual installation](#manual-installation) if you prefer to leave developer settings alone.
-3. If **Wireless debugging** is available, put both devices on the same trusted network. Enable it and choose **Pair device with pairing code**. Replace `TV_IP` and `PAIR_PORT` in `adb pair TV_IP:PAIR_PORT` with the address and port on that dialog. Enter the code when prompted.
-4. Run `adb devices`. If the TV has not connected automatically, return to the main Wireless debugging screen. Use its **IP address and port** in `adb connect TV_IP:CONNECT_PORT`. The connection port can differ from the pairing port.
-5. If wireless pairing is absent, use a manufacturer-supported ADB connection or [install the APK manually](#manual-installation). A USB storage port alone does not indicate support for USB debugging.
-6. Continue at [setup step 4](#one-click-setup-after-authorization) only when the intended TV is the sole entry marked `device`. After setup use `adb disconnect TV_IP:CONNECT_PORT` for a wireless connection and restore previous debugging settings.
+3. Return to **System** or **Device Preferences → Developer options**. Note the current settings so you can restore them. Choose **one** method below. The AI agent cannot accept a pairing or trust prompt for you.
+
+### Wireless debugging with a pairing code
+
+1. Connect the TV and computer to the same trusted local network. Open **Developer options → Wireless debugging**, turn it on and select **Pair device with pairing code**.
+2. On the computer run `adb pair TV_IP:PAIR_PORT`, replacing both values with the address and port displayed in that dialog. Enter the code at the terminal prompt. Keep it out of chat and screenshots.
+3. Run `adb devices`. If the TV has not connected automatically, return to the main **Wireless debugging** screen. Use its **IP address and port** in `adb connect TV_IP:CONNECT_PORT`. The connection port can differ from the temporary pairing port.
+
+### Older TVs with manufacturer-supported network debugging
+
+Some TVs lack the pairing menu. Check the manufacturer's instructions for your model. Only proceed if the vendor explicitly supports ADB over the network. A USB debugging toggle alone does not guarantee network access.
+
+- Look under **Settings → Network & Internet → connected Wi-Fi network or Ethernet** or **About → Status → IP address**. Use the TV’s local address, not the router gateway or your public IP.
+- On the same trusted network, enable the vendor’s documented debugging setting. Run `adb connect TV_IP:PORT` with the port shown on the TV or specified by the manufacturer. Do not assume port 5555. Approve the computer on the TV if prompted.
+- Never forward ADB ports or use a shared public network. If the vendor does not document support, use the [manual APK method](#manual-installation).
+
+### USB debugging with a data cable
+
+1. Check that the TV supports a wired ADB connection and identify its designated device or service port from the manual. A USB port for flash drives alone is insufficient. Never connect two host ports with a USB-A to USB-A cable.
+2. Enable **Developer options → USB debugging**. Connect the computer using the manufacturer-supported data cable. No IP address or Wi-Fi pairing is required.
+3. When **Allow USB debugging?** appears on the TV, approve only the trusted computer you just connected. Avoid permanent approval on shared computers. If no device appears, check the cable, port and any required [Windows USB driver](https://developer.android.com/studio/run/oem-usb).
+
+### Confirm the connection and finish
+
+Run `adb devices`. The only entry below the heading should be your TV with status `device`. For `unauthorized`, check the TV for a trust prompt. For `offline`, reconnect and check the current address and port. Stop if multiple devices appear.
+
+Return to the [agent instructions](../README.md#install-with-claude-code-or-codex), [terminal command](../README.md#one-command-in-a-terminal) or [ZIP setup step 4](#one-click-setup-after-authorization). After installation, disconnect the cable or run `adb disconnect TV_IP:CONNECT_PORT` with the actual network endpoint. Restore the previous debugging settings and forget the paired computer if you no longer need it.
 
 ## Command-line and source checkout
 

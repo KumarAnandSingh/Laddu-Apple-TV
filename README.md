@@ -12,6 +12,20 @@ An offline launcher for people who want a quieter Android TV home screen. Browse
 
 [Full feature list](#full-feature-list) · [Install without an agent](#one-command-in-a-terminal) · [Recovery](docs/INSTALL.md#troubleshooting-and-recovery)
 
+## Before you install
+
+**Using a USB drive to open the [APK manually](docs/INSTALL.md#manual-installation)?** Skip Developer options, debugging and IP lookup. The TV may ask you to allow installation from your file manager.
+
+**Using Claude Code, Codex, the terminal or the setup ZIP?** Install [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) on your computer. On the TV, open **Settings → System or Device Preferences → About**. Press OK seven times on **Android TV OS build** or **Build** to reveal **Developer options**. Menu names vary. Choose one supported connection.
+
+| Connection | What to enable on the TV | Do I need the TV’s IP? |
+| --- | --- | --- |
+| Wi-Fi pairing | Wireless debugging → Pair device with pairing code | Yes. Use the IP and ports displayed on the TV. |
+| Older TV with network ADB | Only the network debugging option documented by the manufacturer | Yes. Check Settings → Network & Internet → active connection. |
+| USB data cable | USB debugging, then approve your computer on the TV | No. The TV must support a USB debugging connection. |
+
+[Follow the connection steps](docs/INSTALL.md#connect-your-tv). Run `adb devices` on the computer. Continue only when your intended TV is the sole entry and shows `device`. Keep your usual Home enabled and restore your previous debugging settings afterward.
+
 ## Install with Claude Code or Codex
 
 **One prompt after TV authorization.** Use a local agent on the computer connected to your TV. You need Git, [Android Platform Tools and one authorized TV](docs/INSTALL.md#connect-your-tv) running Android TV or Google TV 8.0+ with Leanback. Pause playback first. Review any tool approvals and accept TV prompts yourself. A cloud workspace cannot normally reach your TV.
