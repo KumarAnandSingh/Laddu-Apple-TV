@@ -11,7 +11,7 @@ These results describe a local build of the public edition. No physical Android 
 | Selected item | All 5,050 selections across app counts 1–100 at 1920×1080 fell within the viewport in layout math. |
 | Installer | Bash with simulated ADB and download responses checked single and multiple devices, explicit selection, unknown target, no device, old API, missing Leanback, mismatched hash, unexpected signer and invalid argument. Extracted setup also passed with real APK and apksigner, simulated ADB. A substituted file with a matching sidecar hash was rejected. |
 | APK | Android Build Tools verified the signature. Manifest has zero requested permissions. No native libraries. |
-| Media | H.264 and AAC. 1920×1080, 960 frames, 32 s and 1080×1920, 480 frames, 16 s. Both decoded at 30 fps. Edited screenshots from the original TV edition. The public APK was not run on a device. |
+| Media | H.264 and AAC. 1920×1080, 1,680 frames, 56 s and 1080×1920, 840 frames, 28 s. Both decoded at 30 fps. Updated post-release media includes edited original TV screenshots, gallery samples and fireworks. The public APK was not run on a device. |
 | Unverified | Windows execution, desktop security prompts, physical installation, OEM defaults, remote handling, real text layout, animations, memory, accessibility, sleep, screensaver, removal and recovery. |
 
 ## Rebuild

@@ -6,11 +6,11 @@ Independent Android TV project. No Apple affiliation. Does not run on tvOS.
 
 An offline launcher for people who want a quieter Android TV home screen. Browse the apps already on your TV, then let the clock and controls disappear into a full-screen painting. No account, ads, analytics or network permission.
 
-[**Download setup**](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/Laddu-Apple-TV-Setup.zip) · [Signed APK](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/Laddu-Apple-TV.apk) · [Checksums](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/SHA256SUMS) · [Watch 32 seconds](media/wide.mp4) · [Share the vertical reel](media/reel.mp4)
+[**Download setup**](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/Laddu-Apple-TV-Setup.zip) · [Signed APK](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/Laddu-Apple-TV.apk) · [Checksums](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/SHA256SUMS) · [Watch the 56-second tour](media/wide.mp4) · [Share the vertical reel](media/reel.mp4)
 
 ![Original edition on TV with Stremio focused](media/preview-1.jpg)
 
-*Original edition on a real TV. These edited captures show the inspiration for this release. The public app uses a single scrolling dock with installed icons and eight paintings. The original grid, custom banners, travel scenes and quotes are not included.*
+*Original edition on a real TV. These edited captures show the inspiration for this release. The public app uses a single scrolling dock with installed icons and eight paintings. The original grid, custom banners, quotes, full wallpaper collections, New Year countdown and fireworks are not included in the public APK.*
 
 ## Try it without replacing Home
 

@@ -15,4 +15,10 @@ The eight widescreen images were generated for this project with OpenAI ImageGen
 | 07 | Albert Bierstadt, Among the Sierra Nevada, California |
 | 08 | Vincent van Gogh, Café Terrace at Night |
 
-The 32-second film and 16-second vertical reel use the existing instrumental from the affirmation cards and finale, without family voices. These edits use privacy-screened still captures from the original TV edition, with editorial transitions, detail crops and compressed timing. The opening shows the original Mount Fuji wallpaper. The closing gallery samples the public build’s paintings. The public build is a separate launcher with a different dock. No performance claims are based on these edits.
+The 56-second film and 28-second vertical reel use the existing instrumental from the affirmation cards and finale, without family voices. These edits use privacy-screened still captures from the original TV edition, with editorial transitions, detail crops and compressed timing. The opening shows the original Mount Fuji wallpaper. The closing gallery samples the public build’s paintings. The public build is a separate launcher with a different dock. No performance claims are based on these edits.
+
+## Original edition chapters
+
+The film shows samples of eight destinations at 0:24, 24 art interpretations at 0:28, 12 festival wallpapers at 0:32 and 11 devotional images at 0:36. The 2027 countdown at 0:40 uses the original test screen followed by an editorial three-second count compressed for the film. The original fireworks clip starts at 0:44. The public edition appears at 0:48. Halve these timestamps for the reel.
+
+The original collections and New Year sequence are shown for context. Release 1.0.0 includes only the eight gallery files listed above.
