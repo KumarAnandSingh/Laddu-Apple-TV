@@ -6,6 +6,25 @@ Independent Android TV project. No Apple affiliation. Does not run on tvOS.
 
 An offline launcher for people who want a quieter Android TV home screen. Browse the apps already on your TV, then let the clock and controls disappear into a full-screen painting. No account, ads, analytics or network permission.
 
+[**Try the interactive demo**](https://kumaranandsingh.github.io/Laddu-Apple-TV/demo/) · [**Laddu TV 1.1 beta**](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/tag/v1.1.0-beta1) · [Beta source and controls](https://github.com/KumarAnandSingh/Laddu-Apple-TV/tree/preview/laddu-tv-1.1#full-feature-list)
+
+## Which edition should I try?
+
+| Feature | Default 1.0.0 | Opt-in 1.1 beta |
+| --- | --- | --- |
+| Offline gallery | 8 paintings | 55 images across four collections |
+| App banners | Installed icons | Hold OK to choose an art backdrop for each app |
+| Birthday celebrations | — | Local reminders, cake, animated balloons and poppers |
+| Festival automation | — | Christmas plus selected festivals in 2027 |
+| Devotional schedule | — | Morning and evening in Auto |
+| New Year | — | December 31 clock, full final five minutes and silent fireworks |
+| Personalization | — | Photo picker, greeting, guest mode and local birthday list |
+| Repeat prevention | — | Seven-day startup history with oldest-first fallback when exhausted |
+
+Both editions are experimental. The beta updates the same public app and needs physical TV testing. No personal content comes with either APK. [Use the beta installer](https://github.com/KumarAnandSingh/Laddu-Apple-TV/tree/preview/laddu-tv-1.1#before-you-install) for the new features. The commands and downloads below install **1.0.0**.
+
+## Default download
+
 [**Download setup**](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/Laddu-Apple-TV-Setup.zip) · [Signed APK](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/Laddu-Apple-TV.apk) · [Checksums](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/download/v1.0.0/SHA256SUMS)
 
 [**Watch the 56-second tour**](https://kumaranandsingh.github.io/Laddu-Apple-TV/) · [**Watch the 28-second vertical reel**](https://kumaranandsingh.github.io/Laddu-Apple-TV/?film=reel)
