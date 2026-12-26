@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laddu Apple TV · Watch the tour</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101312;color:#faf8ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94%,1100px);margin:auto;padding:3vh 0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+h1{font:normal clamp(26px,3vw,40px) Georgia,serif;letter-spacing:-.035em;margin:0}
+a{color:inherit;text-underline-offset:6px}
+nav a{color:#c4cac5;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+nav [aria-current],a:hover{color:#f5ce90;border-color:currentColor}
+section{position:relative;margin:2.5vh auto;width:min(100%,116svh)}
+.reel{width:min(100%,37svh)}
+video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#191d1b}
+.reel video{aspect-ratio:9/16}
+button{position:absolute;inset:0;margin:auto;background:#fffaf1;color:#1c221f;border:0;border-radius:50%;width:68px;height:68px;cursor:pointer;box-shadow:0 4px 30px #10131255}
+button:hover{background:#f5ce90}
+button:after{content:"";display:block;margin:auto;transform:translateX(3px);border-left:21px solid;border-top:13px solid transparent;border-bottom:13px solid transparent;width:0}
+footer{border-top:1px solid #373d39;padding:18px 0;font-size:14px}
+p{margin:0;color:#c4cac5;max-width:62ch}
+@media(max-width:650px){header,footer{gap:10px}main{width:92%}nav{font-size:15px}.reel{width:min(100%,34svh)}}
+</style>
+<main>
+<header><h1>Laddu Apple TV</h1><nav><a href="?film=wide">Full tour · 0:56</a><a href="?film=reel">Vertical reel · 0:28</a></nav></header>
+<section><video playsinline preload="metadata" controls aria-label="Laddu Apple TV demonstration"></video><button aria-label="Play with sound" hidden></button></section>
+<footer><p>The original edition shows the New Year countdown, fireworks and four galleries. The public app includes eight artworks and a simpler dock.</p>
+<a id="file" download>Download MP4</a><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV">View on GitHub ↗</a></footer>
+<noscript><a href="wide.mp4">Open tour</a> · <a href="reel.mp4">Open reel</a></noscript>
+</main>
+<script>
+const film=new URLSearchParams(location.search).get('film')==='reel'?'reel':'wide';
+const video=document.querySelector('video'), button=document.querySelector('button');
+document.querySelector('section').className=film;
+document.querySelector('a[href="?film='+film+'"]').setAttribute('aria-current','page');
+if(film==='reel')document.title='Laddu Apple TV · Vertical reel';
+video.poster=film+'.jpg';
+video.src=document.querySelector('#file').href=film+'.mp4';
+button.hidden=false;
+button.onclick=()=>{video.focus();video.play().catch(()=>button.hidden=true)};
+video.onplay=()=>button.hidden=true;
+video.onended=()=>button.hidden=false;
+</script>
+</html>
