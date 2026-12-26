@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laddu Apple TV · Watch the tour</title>
+<title>Laddu TV · Watch the tour</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101312;color:#faf8ef;font:16px/1.5 system-ui,sans-serif}
@@ -22,12 +22,12 @@ button:hover{background:#f5ce90}
 button:after{content:"";display:block;margin:auto;transform:translateX(3px);border-left:21px solid;border-top:13px solid transparent;border-bottom:13px solid transparent;width:0}
 footer{border-top:1px solid #373d39;padding:18px 0;font-size:14px}
 p{margin:0;color:#c4cac5;max-width:62ch}
-@media(max-width:650px){header,footer{gap:10px}main{width:92%}nav{font-size:15px}.reel{width:min(100%,34svh)}}
+@media(max-width:650px){header,footer{gap:10px}main{width:92%}nav{font-size:14px;gap:12px}.reel{width:min(100%,34svh)}}
 </style>
 <main>
-<header><h1>Laddu Apple TV</h1><nav><a href="?film=wide">Full tour · 0:56</a><a href="?film=reel">Vertical reel · 0:28</a></nav></header>
-<section><video playsinline preload="metadata" controls aria-label="Laddu Apple TV demonstration"></video><button aria-label="Play with sound" hidden></button></section>
-<footer><p>The original edition shows the New Year countdown, fireworks and four galleries. The public app includes eight artworks and a simpler dock.</p>
+<header><h1>Laddu TV</h1><nav><a style="color:#f5ce90" href="demo/">Try the remote</a><a href="?film=wide">Full tour · 0:56</a><a href="?film=reel">Vertical reel · 0:28</a></nav></header>
+<section><video playsinline preload="metadata" controls aria-label="Laddu TV demonstration"></video><button aria-label="Play with sound" hidden></button></section>
+<footer><p>Original edition footage. The public launcher uses a different dock. See the current feature list on GitHub.</p>
 <a id="file" download>Download MP4</a><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV">View on GitHub ↗</a></footer>
 <noscript><a href="wide.mp4">Open tour</a> · <a href="reel.mp4">Open reel</a></noscript>
 </main>
@@ -36,7 +36,7 @@ const film=new URLSearchParams(location.search).get('film')==='reel'?'reel':'wid
 const video=document.querySelector('video'), button=document.querySelector('button');
 document.querySelector('section').className=film;
 document.querySelector('a[href="?film='+film+'"]').setAttribute('aria-current','page');
-if(film==='reel')document.title='Laddu Apple TV · Vertical reel';
+if(film==='reel')document.title='Laddu TV · Vertical reel';
 const revision=film==='reel'?'?v=2':'';
 video.poster=film+'.jpg'+revision;
 video.src=document.querySelector('#file').href=film+'.mp4'+revision;

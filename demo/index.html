@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laddu TV · Try the remote</title>
+<meta name="description" content="Try an Android TV dock that fades into a gallery. Navigate with your arrow keys, or put the remote down and enjoy the artwork.">
+<link rel="stylesheet" href="layout.css">
+<script src="remote.js" defer></script>
+</head>
+<body>
+<header>
+<h1><svg width="38" height="38" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="23" fill="#163a36"/><circle cx="60" cy="27" r="10" fill="#ffcf7f"/><path d="M10 68 38 30 68 74H10Z" fill="#62bb9e"/><path d="M35 74 68 42 86 63V74Z" fill="#fff6de"/></svg>Laddu TV</h1>
+<nav><a href="../">Watch the tour</a><a href="#install">Install on TV ↓</a></nav>
+</header>
+<main>
+<div class="layout">
+<figure>
+<div class="screen" id="screen" role="group" aria-label="Interactive TV preview" aria-describedby="guide">
+<img id="art" src="art/01.jpg" alt="The Starry Night, a gallery interpretation">
+<div class="overlay" id="overlay">
+<time id="clock"></time><div id="day"></div>
+<div id="title" aria-live="polite"></div>
+<div class="shelf"><div id="row" role="toolbar" aria-label="Sample apps"></div></div>
+</div>
+<button hidden id="wake">Show the dock</button>
+</div>
+<figcaption>
+<div><span id="count">01 / 08</span> <span id="caption">The Starry Night</span></div>
+<div class="switch">
+<button id="previous" aria-label="Previous artwork">‹</button>
+<button id="pause" aria-label="Pause automatic artwork changes" aria-pressed="false">Ⅱ</button>
+<button id="next" aria-label="Next artwork">›</button>
+</div>
+</figcaption>
+<div class="personal">
+<input type="file" hidden accept="image/jpeg,image/png,image/webp" id="file">
+<button id="pick">Try your photo</button>
+<span id="privacy" role="status">Local preview only. No uploads. JPEG, PNG or WebP up to 10 MB.</span>
+</div>
+</figure>
+<section class="controls">
+<div class="eyebrow">Browser preview</div>
+<h2>Try the remote.</h2>
+<p id="guide">Move with ← and →. Press Enter to select. After 20 seconds of rest, the dock fades away.</p>
+<div class="pad" role="group" aria-label="Remote">
+<button id="left" aria-label="Move left">‹</button>
+<button id="ok" aria-label="Select app">OK</button>
+<button id="right" aria-label="Move right">›</button>
+</div>
+<button id="toggle" aria-pressed="false">View art only</button>
+<p class="note">Sample apps and simulated focus. On your TV, the dock uses your installed apps. <a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV#full-feature-list">Compare features</a>.</p>
+</section>
+</div>
+<noscript>Enable JavaScript for the interactive demo. The installation guide works without it.</noscript>
+<section id="install">
+<h2>On your own TV</h2>
+<p>For Android TV or Google TV 8.0+ with Leanback. Keep your current Home enabled while testing.</p>
+<ol>
+<li>Download the signed APK and verify its checksum against SHA256SUMS.</li>
+<li>Copy it to a USB drive. On your TV, open it with a trusted file manager. Approve installation if needed, then restore the previous permission.</li>
+<li>Open the launcher from Apps. To leave, press Home and choose your usual launcher.</li>
+</ol>
+<nav><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/latest">Get the latest release ↗</a><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/blob/main/docs/INSTALL.md">Setup and recovery ↗</a></nav>
+</section>
+</main>
+<footer><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV">GitHub project</a><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/blob/main/docs/MEDIA.md">Artwork credits</a></footer>
+<dialog aria-labelledby="sample"><h2 id="sample"></h2><p>This is a sample tile. On Android TV, OK opens the selected app.</p><form method="dialog"><button>Back to dock</button></form></dialog>
+</body>
+</html>
