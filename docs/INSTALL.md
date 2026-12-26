@@ -4,7 +4,7 @@ Use an Android TV or Google TV device that advertises Leanback and runs Android 
 
 **Preview update** — this beta updates the public 1.0.0 package. Keep the previous launcher enabled. Downgrading can require uninstalling the beta, which erases imported copies and preferences. Keep your original pictures separately.
 
-After launch, press Up to personalize or Down for guest mode. The first press wakes the controls if hidden. Gallery → Photos displays imported copies. The system picker may be missing on some Android TV models.
+Hold OK on a dock tile to choose its banner. Press Up to personalize or Down for guest mode. The first press wakes the controls if hidden. Gallery → Photos displays imported copies. The system picker may be missing on some Android TV models.
 
 ## One-click setup after authorization
 

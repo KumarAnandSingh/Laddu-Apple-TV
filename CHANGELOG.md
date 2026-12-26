@@ -2,7 +2,7 @@
 
 ## 1.1.0-beta1
 
-Laddu TV adds local greetings, birthday reminders, guest mode, photo import, 55 images, scheduled galleries and silent New Year celebrations. The public package ID is unchanged. Hardware checks are pending.
+Laddu TV adds custom app banners, local greetings, birthday reminders, guest mode, photo import, 55 images, scheduled galleries and silent New Year celebrations. The public package ID is unchanged. Hardware checks are pending.
 
 ## 1.0.0
 

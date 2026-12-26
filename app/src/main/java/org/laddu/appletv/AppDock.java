@@ -28,6 +28,7 @@ import java.util.concurrent.Future;
 
 final class AppDock extends FrameLayout {
     private final ExecutorService loader = Executors.newSingleThreadExecutor();
+    private final BannerArt banners;
     private DockLayout d;
     private TextView title;
     private final FrameLayout row;
@@ -37,6 +38,7 @@ final class AppDock extends FrameLayout {
 
     AppDock(Context context) {
         super(context);
+        banners=new BannerArt(context,loader);
         setLayoutDirection(LAYOUT_DIRECTION_LTR);
         row = new FrameLayout(context);
         row.setClipChildren(false);
@@ -91,7 +93,7 @@ final class AppDock extends FrameLayout {
                     post(() -> {
                         if (token == generation) {
                             FrameLayout item = (FrameLayout) row.getChildAt(position);
-                            ((ImageView) item.getChildAt(0)).setImageBitmap(bitmap);
+                            ((ImageView) item.getChildAt(2)).setImageBitmap(bitmap);
                         }
                     });
                 } catch (RuntimeException ignored) {
@@ -111,6 +113,19 @@ final class AppDock extends FrameLayout {
             if (pkg.equals(selected)) initial = i;
             FrameLayout item = new FrameLayout(getContext());
             item.setBackground(surface(26, 0xcc303b4b, false));
+            item.setClipToOutline(true);
+            ImageView backdrop=new ImageView(getContext());
+            backdrop.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            item.addView(backdrop,-1,-1);
+            banners.apply(backdrop,pkg);
+            View shade=new View(getContext());
+            shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{0x080d1620,0x280d1620,0xe80b1019}));
+            item.addView(shade,-1,-1);
+            item.setOnLongClickListener(view->{
+                banners.choose(backdrop,pkg,info.nonLocalizedLabel);
+                return true;
+            });
             item.setFocusable(true);
             item.setContentDescription(info.nonLocalizedLabel);
             FrameLayout.LayoutParams icon = new LayoutParams(Math.round(90*d.unit),Math.round(90*d.unit),Gravity.CENTER_HORIZONTAL);
@@ -120,6 +135,7 @@ final class AppDock extends FrameLayout {
             label.setGravity(Gravity.CENTER);
             label.setText(info.nonLocalizedLabel);
             label.setTextSize(TypedValue.COMPLEX_UNIT_PX,26*d.unit);
+            label.setShadowLayer(4,0,2,0xff101420);
             label.setTextColor(0xffffffff);
             label.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
             label.setSingleLine();
@@ -141,7 +157,7 @@ final class AppDock extends FrameLayout {
                     title.setText(info.nonLocalizedLabel);
                     row.animate().translationX(-d.offset(position, apps.size())).setDuration(180).start();
                 }
-                v.setBackground(surface(26,focus ? 0xeb38485f : 0xcc303b4b,focus));
+                item.setForeground(focus ? surface(26,0x08ffffff,true) : null);
                 float scale = focus ? 1.16f : 1f;
                 v.animate().scaleX(scale).scaleY(scale).setDuration(235)
                         .setInterpolator(new OvershootInterpolator(1.3f)).start();

@@ -2,7 +2,7 @@
 
 ## Personalization in 1.1.0-beta1
 
-This beta bundles 55 previously public images. Names, month/day reminders, greetings, display preferences and recent startup history stay in app-private storage. Android’s file picker grants access to selected images only. A third-party provider may use its own network connection. The app makes a scaled JPEG copy, without copying the source EXIF block. Anyone in the room can see enabled personal content. Guest mode hides it until someone confirms return. It provides no authentication.
+This beta bundles 55 previously public images. Names, month/day reminders, greetings, per-package banner choices, display preferences and recent startup history stay in app-private storage. Android’s file picker grants access to selected images only. A third-party provider may use its own network connection. The app makes a scaled JPEG copy, without copying the source EXIF block. Anyone in the room can see enabled personal content. Guest mode hides it until someone confirms return. It provides no authentication.
 
 Use Personalize to forget individual birthdays, clear the greeting or remove all photo copies. Uninstalling removes local settings and copies. Original photos remain at their source. The browser demo previews a selected image through a temporary object URL in the tab.
 

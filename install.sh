@@ -48,7 +48,7 @@ expected=$(awk '$2=="Laddu-Apple-TV.apk"{print tolower($1)}' "$tmp/SHA256SUMS")
 if command -v sha256sum >/dev/null; then hash=$(sha256sum < "$apk"); else hash=$(shasum -a 256 < "$apk"); fi
 actual=${hash%% *}
 [[ "$actual" == "$expected" ]] || die "SHA256SUMS mismatch."
-[[ "$actual" == "8c2f3182a6d8fc0d3b31e1802fe771ec2bd977cc88b558c88d8dbbff5ddca163" ]] || die "Unexpected release APK."
+[[ "$actual" == "928306d8da973eaf4f7a7616b4bcee03e629dfa757be79dcea37c8d49feff8d4" ]] || die "Unexpected release APK."
 signer=3ca2db456d1a165475623022f1a7bb194a751a83c3a5565f2d738b5625e3df1d
 if command -v apksigner >/dev/null; then
   cert=$(apksigner verify --print-certs "$apk" | awk '/^Signer #[0-9]+ certificate SHA-256 digest:/{print tolower($NF)}')

@@ -69,6 +69,7 @@ The installer checks Android and Leanback support, downloads the release APK, ve
 | --- | --- |
 | App discovery | Finds visible TV and standard launcher apps, prefers TV entries, removes duplicate packages and sorts by localized name. Refreshes when the launcher resumes. |
 | Dock | One horizontal row with installed icons, app labels and a larger selected title. The label remains if an icon fails to load. |
+| Custom banners | Hold OK on a tile. Choose one of eight paintings, Automatic or Plain. Changes apply only to this dock. The installed app keeps its own icon. |
 | Remote controls | Left and Right move focus. OK opens the selected app. Navigation stops at the row ends. An unavailable app triggers a message and a refresh. |
 | Focus | The tile grows 16% with a spring-like bounce and a white outline. The row scrolls to keep it visible. The selection is retained during refresh if available, without saving it across restarts. |
 | Screen layout | Recalculates spacing and scale when the view changes size. The layout allows 2–9 visible slots and leaves space at the edges. |
@@ -88,7 +89,7 @@ The installer checks Android and Leanback support, downloads the release APK, ve
 
 ## Inside the public app
 
-Eight of the 55 bundled images are shown below. The [browser preview](https://kumaranandsingh.github.io/Laddu-Apple-TV/demo/) demonstrates the dock, idle art and a temporary photo in your tab. The films show the original edition. Its custom app banners, spoken greetings, soundtrack and recorded fireworks are not bundled.
+Eight of the 55 bundled images are shown below. The [browser preview](https://kumaranandsingh.github.io/Laddu-Apple-TV/demo/) demonstrates the dock, idle art and a temporary photo in your tab. The films show the original edition. Its movie-poster banners, spoken greetings, soundtrack and recorded fireworks are not bundled.
 
 | Starry Night | The Great Wave | Padmapani | Water Lilies |
 | --- | --- | --- | --- |

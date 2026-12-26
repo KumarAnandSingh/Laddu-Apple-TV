@@ -1,6 +1,6 @@
 # 1.1.0-beta1 verification
 
-Local clean Gradle build passed 12 JVM tests, including layout, gallery schedule and startup history, birthday selection, shared dates, countdown boundaries and photo sampling. Both Android lint reports returned no issues. Gradle reported deprecated build features. The signed APK uses the same certificate as 1.0.0 and requests no permissions. All 55 packaged image hashes matched the public collection.
+Local clean Gradle build passed 14 JVM tests, including banner selection, layout, gallery schedule and startup history, birthday selection, shared dates, countdown boundaries and photo sampling. Both Android lint reports returned no issues. Gradle reported deprecated build features. The signed APK uses the same certificate as 1.0.0 and requests no permissions. All 55 packaged image hashes matched the public collection.
 
 Hardware validation is pending. Before recommending an update, test launch and return to stock Home, remote input, idle wake, photo import and erasure, guest mode, birthday display, system sleep and uninstall on representative hardware. The browser demo uses sample icons and does not run the APK. Windows setup and agent execution remain unverified.
 

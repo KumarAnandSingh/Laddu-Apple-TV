@@ -1,7 +1,7 @@
 <resources>
     <string name="no_apps">No launchable apps found</string>
     <string name="launch_failed">This app could not open</string>
-    <string name="personalize">↑  Personalize     ·     ↓  Guest mode</string>
+    <string name="personalize">↑  Personalize     ·     ↓  Guest mode     ·     Hold OK  Change banner</string>
     <string name="guest">Guest mode     ·     ↑  Return to your space</string>
     <string name="settings_title">Make this TV yours</string>
     <string name="album">Gallery  ·  %1$s</string>
@@ -30,4 +30,16 @@
     <string name="guest_exit">Show your gallery, messages and celebrations again?</string>
     <string name="guest_help">Guest mode hides photos and greetings. It does not lock the TV.</string>
     <string name="auto_hint">Auto mixes art and places with devotional mornings and evenings and selected festivals.</string>
+    <string-array name="banner_choices">
+        <item>Plain</item>
+        <item>Automatic</item>
+        <item>Starry Night</item>
+        <item>The Great Wave</item>
+        <item>Padmapani</item>
+        <item>Water Lilies</item>
+        <item>Mountains and Streams</item>
+        <item>The Ninth Wave</item>
+        <item>Sierra Nevada</item>
+        <item>Café Terrace</item>
+    </string-array>
 </resources>

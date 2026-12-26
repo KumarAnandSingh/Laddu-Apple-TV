@@ -45,7 +45,7 @@ try {
     $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $apk).Hash
     $entries = @(Get-Content -LiteralPath $checks | Where-Object { $_ -match '^[a-f0-9]{64}\s+Laddu-Apple-TV\.apk$' })
     if ($entries.Count -ne 1 -or $entries[0].Substring(0,64) -ne $actual) { throw 'SHA256SUMS mismatch.' }
-    if ($actual -ne '8c2f3182a6d8fc0d3b31e1802fe771ec2bd977cc88b558c88d8dbbff5ddca163') { throw 'Unexpected release APK.' }
+    if ($actual -ne '928306d8da973eaf4f7a7616b4bcee03e629dfa757be79dcea37c8d49feff8d4') { throw 'Unexpected release APK.' }
     $signer = '3ca2db456d1a165475623022f1a7bb194a751a83c3a5565f2d738b5625e3df1d'
     if (Get-Command apksigner -ErrorAction SilentlyContinue) {
         $certs = @(apksigner verify --print-certs $apk | ForEach-Object {
