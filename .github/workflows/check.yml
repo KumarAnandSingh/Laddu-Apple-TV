@@ -14,8 +14,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
-      - run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleRelease
+      - name: Prepare Android platform
+        run: |
+          if [[ ! -e "$ANDROID_HOME/platforms/android-36/android.jar" || ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;35.0.0'
+          fi
+      - run: ./gradlew --no-daemon testDebugUnitTest lintDebug lintRelease assembleRelease
       - name: Check installer syntax
         run: |
           bash -n install.sh
