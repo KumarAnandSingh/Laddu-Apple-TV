@@ -6,3 +6,6 @@ contact_links:
   - name: Installation and recovery guide
     url: https://github.com/KumarAnandSingh/Laddu-Apple-TV/blob/main/docs/INSTALL.md
     about: Check setup requirements and learn how to restore your usual Home.
+  - name: Ask the community
+    url: https://github.com/KumarAnandSingh/Laddu-Apple-TV/discussions
+    about: Discuss setup questions, artwork ideas and accessibility. Leave personal details out.

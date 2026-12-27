@@ -1,5 +1,7 @@
 # Laddu Apple TV
 
+[![Android checks](https://github.com/KumarAnandSingh/Laddu-Apple-TV/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/KumarAnandSingh/Laddu-Apple-TV/actions/workflows/check.yml) [![License](https://img.shields.io/badge/license-Apache_2.0-215e51)](LICENSE) [![Android TV](https://img.shields.io/badge/Android_TV-8.0%2B-284d66)](docs/INSTALL.md)
+
 Independent Android TV project. No Apple affiliation. Does not run on tvOS.
 
 **Pick an app. Put down the remote. The dock fades into art.**
@@ -7,6 +9,12 @@ Independent Android TV project. No Apple affiliation. Does not run on tvOS.
 An offline launcher for people who want a quieter Android TV home screen. Browse the apps already on your TV, then let the clock and controls disappear into a full-screen painting. No account, ads, analytics or network permission.
 
 [**Try the interactive demo**](https://kumaranandsingh.github.io/Laddu-Apple-TV/demo/) · [**Laddu TV 1.1 beta**](https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/tag/v1.1.0-beta1) · [Beta source and controls](https://github.com/KumarAnandSingh/Laddu-Apple-TV/tree/preview/laddu-tv-1.1#full-feature-list)
+
+[![Browser preview showing the remote moving between apps and the dock disappearing](media/dock.gif)](https://kumaranandsingh.github.io/Laddu-Apple-TV/demo/)
+
+**Browser preview** · Sample apps and accelerated transitions. The browser illustrates controls and artwork. Physical testing of the public beta is pending.
+
+[60-second narrated tour](https://kumaranandsingh.github.io/Laddu-Apple-TV/stories/tour.mp4) · [USB setup video](https://kumaranandsingh.github.io/Laddu-Apple-TV/stories/install.mp4) · [Five shorts and captions](docs/ROADMAP.md#watch) · [Discussions](https://github.com/KumarAnandSingh/Laddu-Apple-TV/discussions) · [Roadmap](docs/ROADMAP.md)
 
 ## Which edition should I try?
 

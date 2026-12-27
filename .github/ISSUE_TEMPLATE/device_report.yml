@@ -1,0 +1,39 @@
+name: Share an Android TV test
+description: Record successful tests and limitations on real hardware.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use generic artwork. Omit names, identifiers, IP addresses, codes, photos and logs.
+        Keep the current Home enabled. Skip any test that risks your settings or data.
+        Report security issues privately through the Security tab.
+  - type: input
+    id: platform
+    attributes:
+      label: TV brand, model family, Android TV version and resolution
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Release version and installation method
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Record pass, fail or untested for each item
+      value: |
+        Installation and first launch —
+        Remote movement, OK and Back —
+        Dock fade and wallpaper rotation —
+        Return to existing Home and independent Settings access —
+        Existing apps and remote shortcuts —
+        Removal of test app, only if intended —
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Reproduction steps or accessibility observations
