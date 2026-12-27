@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+Would you put your favourite photo on the big screen?
+
+2
+00:00:04,000 --> 00:00:08,000
+Choose Photos in the beta. Then press down for guest mode.
+
+3
+00:00:08,000 --> 00:00:12,000
+Your pictures stay off the screen.

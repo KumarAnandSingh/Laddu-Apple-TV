@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,000
+Want to try Laddu TV without changing Home?
+
+2
+00:00:04,000 --> 00:00:08,000
+First, check for Android TV eight or newer.
+
+3
+00:00:08,000 --> 00:00:12,000
+Make sure you can reach Settings independently.
+
+4
+00:00:12,000 --> 00:00:16,000
+Choose the signed beta A P K on GitHub.
+
+5
+00:00:16,000 --> 00:00:20,000
+Verify its checksum before you install.
+
+6
+00:00:20,000 --> 00:00:24,000
+Copy it to a USB drive.
+
+7
+00:00:24,000 --> 00:00:28,000
+Open the file on your TV and approve that source.
+
+8
+00:00:28,000 --> 00:00:32,000
+Restore its permission. Launch Laddu TV from Apps.
+
+9
+00:00:32,000 --> 00:00:36,000
+Press Home to return to your usual launcher.

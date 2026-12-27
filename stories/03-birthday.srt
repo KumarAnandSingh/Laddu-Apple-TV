@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+What if your TV remembered birthdays?
+
+2
+00:00:04,000 --> 00:00:08,000
+Add a name and a date for a three-day reminder.
+
+3
+00:00:08,000 --> 00:00:12,000
+On the day, bring out the balloons!

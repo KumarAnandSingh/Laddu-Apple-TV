@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+What happens when you put the remote down?
+
+2
+00:00:04,000 --> 00:00:08,000
+In twenty seconds, the dock fades away.
+
+3
+00:00:08,000 --> 00:00:12,000
+Try Laddu TV in your browser.
