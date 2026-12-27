@@ -21,19 +21,26 @@
 <img id="art" src="art/01.jpg" alt="The Starry Night, a gallery interpretation">
 <div class="overlay" id="overlay">
 <time id="clock"></time><div id="day"></div>
+<div id="guestHint" hidden>Guest mode</div>
+<div id="celebration" hidden><svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4Q21 17 32 18Q43 17 32 4" fill="#ffd989"/><path stroke="#92dfc5" stroke-width="6" d="M32 21v12"/><rect x="8" y="30" width="48" height="24" fill="#ec825f" rx="4"/><path fill="#fff6e0" d="M8 34q0-7 7-7h34q7 0 7 7v8q-4 7-9 0t-10 0t-10 0t-10 0t-9 0Z"/><path d="M5 55h54" stroke="#ffd989" stroke-width="5" stroke-linecap="round"/></svg>Happy Birthday!</div>
 <div id="title" aria-live="polite"></div>
 <div class="shelf"><div id="row" role="toolbar" aria-label="Sample apps"></div></div>
 </div>
 <button hidden id="wake">Show the dock</button>
 </div>
 <figcaption>
-<div><span id="count">01 / 08</span> <span id="caption">The Starry Night</span></div>
+<div><span id="count">01 / 24</span> <span id="caption">The Starry Night</span></div>
 <div class="switch">
 <button id="previous" aria-label="Previous artwork">‹</button>
 <button id="pause" aria-label="Pause automatic artwork changes" aria-pressed="false">Ⅱ</button>
 <button id="next" aria-label="Next artwork">›</button>
 </div>
 </figcaption>
+<div class="options">
+<label>Gallery<select id="album"><option value="art">Art · 24</option><option value="places">Destinations · 8</option><option value="fest">Festivals · 12</option><option value="devotion">Devotional · 11</option></select></label>
+<label><span id="bannerLabel">Cinema banner</span><select id="banner"></select></label>
+<button id="birthday" aria-pressed="false">Birthday</button><button id="guest" aria-pressed="false">Guest mode</button>
+</div>
 <div class="personal">
 <input type="file" hidden accept="image/jpeg,image/png,image/webp" id="file">
 <button id="pick">Try your photo</button>
@@ -41,7 +48,7 @@
 </div>
 </figure>
 <section class="controls">
-<div class="eyebrow">Browser preview</div>
+<div class="eyebrow">1.1 beta · Browser preview</div>
 <h2>Try the remote.</h2>
 <p id="guide">Move with ← and →. Press Enter to select. After 20 seconds of rest, the dock fades away.</p>
 <div class="pad" role="group" aria-label="Remote">
@@ -50,22 +57,22 @@
 <button id="right" aria-label="Move right">›</button>
 </div>
 <button id="toggle" aria-pressed="false">View art only</button>
-<p class="note">Sample apps and simulated focus. On your TV, the dock uses your installed apps. <a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV#full-feature-list">Compare features</a>.</p>
+<p class="note">Sample apps. Try a birthday or pick a photo, then switch on guest mode to hide them. <a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/tree/preview/laddu-tv-1.1#full-feature-list">Compare features</a>.</p>
 </section>
 </div>
 <noscript>Enable JavaScript for the interactive demo. The installation guide works without it.</noscript>
 <section id="install">
 <h2>On your own TV</h2>
-<p>For Android TV or Google TV 8.0+ with Leanback. Keep your current Home enabled while testing.</p>
+<p>For Android TV or Google TV 8.0+ with Leanback. This beta updates the public app. Physical testing is pending. Keep your current Home enabled.</p>
 <ol>
 <li>Download the signed APK and verify its checksum against SHA256SUMS.</li>
 <li>Copy it to a USB drive. On your TV, open it with a trusted file manager. Approve installation if needed, then restore the previous permission.</li>
 <li>Open the launcher from Apps. To leave, press Home and choose your usual launcher.</li>
 </ol>
-<nav><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/latest">Get the latest release ↗</a><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/blob/main/docs/INSTALL.md">Setup and recovery ↗</a></nav>
+<nav><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/releases/tag/v1.1.0-beta1">Get the 1.1 beta ↗</a><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/blob/preview/laddu-tv-1.1/docs/INSTALL.md">Setup and recovery ↗</a></nav>
 </section>
 </main>
-<footer><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV">GitHub project</a><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/blob/main/docs/MEDIA.md">Artwork credits</a></footer>
+<footer><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV">GitHub project</a><a href="https://github.com/KumarAnandSingh/Laddu-Apple-TV/blob/preview/laddu-tv-1.1/docs/MEDIA.md">Artwork credits</a></footer>
 <dialog aria-labelledby="sample"><h2 id="sample"></h2><p>This is a sample tile. On Android TV, OK opens the selected app.</p><form method="dialog"><button>Back to dock</button></form></dialog>
 </body>
 </html>

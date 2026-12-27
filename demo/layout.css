@@ -75,3 +75,22 @@ figcaption{font-size:16px;margin-top:8px}
 .personal{display:flex;align-items:center;gap:14px;margin:10px 0;color:var(--muted);font-size:14px}
 .personal button{white-space:nowrap;color:var(--gold);padding:10px 14px}
 @media(max-width:520px){.personal{font-size:12px}.personal button{font-size:14px}}
+.options{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px 0 10px;margin-top:12px}
+.options label{font:500 13px system-ui;color:var(--muted);display:grid;gap:6px;flex:1;min-width:142px}
+.options button,.options select{font:500 15px system-ui;padding:0 12px;height:44px;border-radius:10px;border:1px solid #45524e;color:var(--ivory);background:#1c2421}
+.options button:hover,.options select:hover{background:#31443c}
+.options button[aria-pressed=true]{color:#112a27;background:var(--gold)}
+.options select{width:100%;cursor:pointer}
+.options button:disabled,.options select:disabled,button:disabled{opacity:.5;cursor:default}
+.tile{background-size:cover!important;background-position:center!important;text-shadow:0 1px 3px #080c0a}
+.tile svg{filter:drop-shadow(0 .25cqw .35cqw #121a24a3)}
+#celebration:not([hidden]),#guestHint:not([hidden]){display:flex;position:absolute;align-items:center;gap:1cqw;color:var(--gold);background:#0d192eda;border-radius:2cqw;padding:1.4cqw 2.4cqw}
+#celebration{top:40%;left:50%;transform:translate(-50%,-50%);font:600 3.4cqw/1.1 system-ui;white-space:nowrap}
+#celebration svg{width:5cqw;height:5cqw}
+#guestHint{top:8%;right:7%;font:500 1.9cqw/1 system-ui}
+#celebration:before,#celebration:after{content:"";width:4cqw;height:5cqw;border-radius:50% 50% 52% 52%;position:absolute;top:-1cqw;left:-2cqw;background:radial-gradient(circle at 30% 29%,#ffd3cb 2%,#fa7669 30%,#b53336);box-shadow:-3.2cqw 2.7cqw #45b4a5;animation:float 2s ease-in-out infinite alternate}
+#celebration:after{left:auto;right:-2cqw;box-shadow:3.2cqw 2.7cqw #f5c873;animation-delay:-1s}
+@keyframes float{to{transform:translateY(-1.6cqw) rotate(12deg)}}
+#screen .photo{object-fit:contain}
+#screen:has(.photo){background:#0d1112}
+@media(max-width:640px){.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.options label{min-width:0}.options button,.options select{font-size:14px;padding:0 6px}.options select{min-width:0}}

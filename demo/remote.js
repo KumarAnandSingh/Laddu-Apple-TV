@@ -1,6 +1,14 @@
 'use strict';
 const get = id => document.getElementById(id);
 const paintings = ['The Starry Night','The Great Wave','Padmapani','Water Lilies','Travelers Among Mountains and Streams','The Ninth Wave','Sierra Nevada','Café Terrace at Night'];
+const list = (count,prefix,label) => Array.from({length:count},(_,i)=>[prefix+i+'.jpg',label+' '+(i+1)]);
+const albums = {
+  art:paintings.map((label,i)=>['art/0'+(i+1)+'.jpg',label]).concat([10,12,13,15,16,17,19,20,21,23,24,25,26,27,29,30].map((id,i)=>['collection/place-'+id+'.jpg','Art study '+(i+9)])),
+  places:list(8,'collection/place-','Destination'),
+  fest:[...list(4,'collection/fest-diwali-','Diwali'),...list(4,'collection/fest-holi-','Holi'),...list(2,'collection/fest-ganesh-','Ganesh Chaturthi'),...list(2,'collection/fest-christmas-','Christmas')],
+  devotion:list(11,'collection/devotion-','Devotional portrait')
+};
+let guest=false, birthday=false, savedIndex=0;
 const apps = [
   ['Cinema','#c74232','M11 8h26v22H11z M11 16h26 M16 9l-4 7m13-7-5 7m14-7-5 7 M21 20l6 3-6 3z'],
   ['Gallery','#10695e','M8 10h24v23H8z M8 29l9-10 6 7 4-4 5 5 M24 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],
@@ -20,7 +28,7 @@ function resetIdle(){
 }
 function schedule(){
   clearTimeout(rotation);
-  if(!localPhoto && !paused && !dialog.open) rotation = setTimeout(() => paint(1),idle ? 125000 : 60000);
+  if((!localPhoto || guest) && !paused && !dialog.open) rotation = setTimeout(() => paint(1),idle ? 125000 : 60000);
 }
 function setIdle(next){
   const inside = screenPanel.contains(document.activeElement);
@@ -41,6 +49,7 @@ get('pick').onclick = () => {
     URL.revokeObjectURL(localPhoto);
     localPhoto = null;
     get('pick').textContent = 'Try your photo';
+    get('album').disabled=false;
     get('privacy').textContent = privacy;
     document.querySelectorAll('.switch button').forEach(button => button.disabled = false);
     pending = artwork;
@@ -55,6 +64,9 @@ get('file').onchange = () => {
     get('privacy').textContent = 'Choose a JPEG, PNG or WebP under 10 MB.';
     return;
   }
+  if(guest) return;
+  get('album').disabled=true;
+  setIdle(false);
   localPhoto = URL.createObjectURL(file);
   get('pick').textContent = 'Remove photo';
   document.querySelectorAll('.switch button').forEach(button => button.disabled = true);
@@ -63,38 +75,41 @@ get('file').onchange = () => {
 let generation = 0;
 function paint(direction){
   const token = ++generation;
-  pending = (pending + direction + paintings.length) % paintings.length;
+  const collection=albums[guest?'art':get('album').value];
+  const photo=guest?null:localPhoto;
+  pending = (pending + direction + collection.length) % collection.length;
   const index = pending;
   const img = new Image();
-  img.alt = localPhoto ? 'Local photo' : paintings[index] + ', a gallery interpretation';
+  img.alt = photo ? 'Local photo' : collection[index][1] + ', a gallery interpretation';
   img.onload = () => {
     if(token !== generation) return;
     const old = get('art');
     old.removeAttribute('id');
     img.id = 'art';
-    img.className = 'enter';
+    img.className = photo ? 'enter photo' : 'enter';
     old.after(img);
     setTimeout(() => old.remove(),1000);
-    get('count').textContent = localPhoto ? 'Local' : '0' + (index+1) + ' / 08';
-    get('caption').textContent = localPhoto ? 'Your photo' : paintings[index];
-    get('privacy').textContent = localPhoto ? 'This image stays in this tab. Remove it to resume the gallery.' : privacy;
+    get('count').textContent = photo ? 'Local' : String(index+1).padStart(2,'0') + ' / ' + String(collection.length).padStart(2,'0');
+    get('caption').textContent = photo ? 'Your photo' : collection[index][1];
+    get('privacy').textContent = guest ? 'Art only. Your photos and greetings are hidden.' : photo ? 'This image stays in this tab. Remove it to resume the gallery.' : privacy;
     artwork = index;
   };
   img.onerror = () => {
     if(token !== generation) return;
     pending = artwork;
-    if(localPhoto){
+    if(photo){
       URL.revokeObjectURL(localPhoto);
       localPhoto = null;
       get('pick').textContent = 'Try your photo';
+    get('album').disabled=false;
       get('privacy').textContent = 'Unable to read that image. Try another photo.';
       document.querySelectorAll('.switch button').forEach(button => button.disabled = false);
       schedule();
     }
   };
-  img.src = localPhoto || 'art/0' + (index+1) + '.jpg';
+  img.src = photo || collection[index][0];
   clearTimeout(rotation);
-  if(!localPhoto && !paused && !dialog.open) rotation = setTimeout(() => paint(1),60000);
+  if((!localPhoto || guest) && !paused && !dialog.open) rotation = setTimeout(() => paint(1),60000);
 }
 function move(index, focus=false){
   if(idle){ setIdle(false); return; }
@@ -106,6 +121,8 @@ function move(index, focus=false){
   const current = row.children[selected];
   current.setAttribute('aria-current','true');
   get('title').textContent = apps[selected][0];
+  get('bannerLabel').textContent=apps[selected][0]+' banner';
+  get('banner').value=String(banners[selected]);
   row.style.transform = 'translateX(-'+Math.max(0, Math.min(selected-3,apps.length-6))*100/6+'%)';
   if(focus) current.focus({preventScroll:true});
   resetIdle();
@@ -141,7 +158,7 @@ function updatePause(){
 }
 get('pause').onclick = () => { paused = !paused; updatePause(); };
 document.addEventListener('keydown', e => {
-  if(dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
+  if(e.target instanceof HTMLSelectElement || dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
   if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
     e.preventDefault();
     if(!idle || !e.repeat) move(selected + (e.key === 'ArrowRight' ? 1 : -1),true);
@@ -157,5 +174,45 @@ function clock(){
 }
 clock();
 setInterval(clock,1000);
+const banners=apps.map(()=>0);
+const defaults=[8,4,2,7,1,6,5,3];
+function styleTile(i){
+  const style=banners[i] || defaults[i];
+  row.children[i].style.backgroundImage=style<0?'none':'linear-gradient(#12152a14,#10122830 44%,#0b1224ed),url("art/0'+style+'.jpg")';
+}
+['Plain','Automatic',...paintings].forEach((name,i)=>get('banner').add(new Option(name,i-1)));
+apps.forEach((_,i)=>styleTile(i));
+get('banner').onchange=()=>{
+  banners[selected]=Number(get('banner').value);
+  styleTile(selected);
+  setIdle(false);
+};
+get('album').onchange=()=>{pending=0;paint(0); resetIdle();};
+get('birthday').onclick=()=>{
+  birthday=!birthday;
+  get('birthday').setAttribute('aria-pressed',String(birthday));
+  get('celebration').hidden=!birthday;
+  setIdle(false);
+};
+get('guest').onclick=()=>{
+  guest=!guest;
+  if(guest) savedIndex=artwork;
+  get('guestHint').hidden=!guest;
+  get('guest').setAttribute('aria-pressed',String(guest));
+  get('guest').textContent=guest?'Exit guest mode':'Guest mode';
+  get('birthday').disabled=guest;
+  get('pick').disabled=guest;
+  get('album').disabled=guest||Boolean(localPhoto);
+  get('celebration').hidden=guest||!birthday;
+  document.querySelectorAll('.switch button').forEach(button=>button.disabled=!guest&&Boolean(localPhoto));
+  if(guest){
+    screenPanel.querySelectorAll('img').forEach(img=>img.hidden=true);
+    get('privacy').textContent='Art only. Your photos and greetings are hidden.';
+    get('caption').textContent='Art';
+  }
+  pending=guest?0:savedIndex;
+  setIdle(false);
+  paint(0);
+};
 move(0);
 updatePause();
